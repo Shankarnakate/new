@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Phone, Mail, MapPin, Clock, MessageCircle, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Contact() {
   const { toast } = useToast();
@@ -15,23 +17,34 @@ export default function Contact() {
     service: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const submitInquiry = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const response = await apiRequest("POST", "/api/inquiries", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Inquiry Sent!",
+        description: "We will contact you shortly. Thank you!",
+      });
+      setFormData({ name: "", phone: "", service: "", message: "" });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send inquiry. Please try calling us directly.",
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // todo: remove mock functionality - replace with actual form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Inquiry Sent!",
-      description: "We will contact you shortly. Thank you!",
-    });
-    
-    setFormData({ name: "", phone: "", service: "", message: "" });
-    setIsSubmitting(false);
+    submitInquiry.mutate(formData);
   };
+
+  const isSubmitting = submitInquiry.isPending;
 
   const services = [
     "Balcony Bird Net",
