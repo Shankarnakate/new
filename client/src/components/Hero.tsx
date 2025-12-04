@@ -8,11 +8,17 @@ interface HeroProps {
 }
 
 export default function Hero({ onContactClick }: HeroProps) {
-  const services = ["Balcony Net", "Window Net", "Pigeon Net", "Invisible Grill", "Sports Net"];
+  const services = [
+    "Balcony Net",
+    "Window Net",
+    "Pigeon Net",
+    "Invisible Grill",
+    "Sports Net",
+  ];
 
   return (
-    <section 
-      id="home" 
+    <section
+      id="home"
       className="relative min-h-[90vh] md:min-h-[85vh] flex items-center"
     >
       {/* Background Image with Dark Overlay */}
@@ -29,19 +35,18 @@ export default function Hero({ onContactClick }: HeroProps) {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-16 md:py-24">
         <div className="max-w-2xl">
           {/* Offer Badge */}
-          <Badge 
+          <Badge
             className="mb-6 bg-accent text-accent-foreground border-accent-border px-4 py-2 text-sm font-semibold"
             data-testid="badge-offer"
           >
             <Percent className="w-4 h-4 mr-2" />
-            50% Discount + Free Rappling Charges
           </Badge>
 
           {/* Main Heading */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
             GuruKrupa Bird Netting Services
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-white/90 mb-6">
             Pune's Trusted Safety Net Installation Experts
           </p>
@@ -92,7 +97,11 @@ export default function Hero({ onContactClick }: HeroProps) {
               asChild
               data-testid="button-whatsapp-hero"
             >
-              <a href="https://wa.me/917798857558" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://wa.me/917798857558"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MessageCircle className="w-5 h-5 mr-2" />
                 WhatsApp
               </a>
